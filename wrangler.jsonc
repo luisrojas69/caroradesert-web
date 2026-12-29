@@ -1,8 +1,10 @@
 {
-  "name": "caroradesert",
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "caroradesert-web",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
+  },
+  "previews": {}
 }
