@@ -1,0 +1,16 @@
+{
+  "titulo": "Carora Desert 2027",
+  "fechaCri": "2027-02-06",
+  "fechaMaraton": "2027-02-07",
+  "estadoInscripcion": "abierta",
+  "cierreInscripcion": "2027-02-03",
+  "urlInscripcion": "https://smart-timingvzla.com/inscripciones/insCaroraDesert.php?c=00044",
+  "resumen": "Dos días de ciclismo de montaña en el semiárido de Carora: contrarreloj el sábado y maratón el domingo.",
+  "kit": [],
+  "precios": [
+    { "paquete": "CRI + XCM 90K", "precioUsd": 65 },
+    { "paquete": "CRI + XCM 70K", "precioUsd": 65 },
+    { "paquete": "CRI + Reto 35K", "precioUsd": 65 },
+    { "paquete": "Reto 35K", "precioUsd": 50 }
+  ]
+}

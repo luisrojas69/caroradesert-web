@@ -1,0 +1,41 @@
+---
+import '@fontsource/big-shoulders-display/900.css';
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/600.css';
+import '../styles/global.css';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+}
+
+const { titulo, descripcion } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="es-VE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonica} />
+    <meta name="theme-color" content="#1c120c" />
+  </head>
+  <body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:block focus:p-3">Saltar al contenido</a>
+    <header class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+      <a href="/" class="font-titulo text-2xl font-black">Carora Desert</a>
+      <span class="text-sm text-arena">MTB Carora</span>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="mx-auto max-w-5xl px-5 py-10 text-sm text-arena">
+      Organiza MTB Carora. Carora, estado Lara, Venezuela.
+    </footer>
+  </body>
+</html>

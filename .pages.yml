@@ -1,0 +1,213 @@
+media:
+  - name: fotos
+    label: Fotos y logos
+    input: src/assets/media
+    output: /src/assets/media
+  - name: documentos
+    label: Documentos
+    input: public/docs
+    output: /docs
+content:
+  - name: sitio
+    label: Datos de contacto
+    type: file
+    path: src/content/sitio/general.json
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: nombre
+        label: Nombre del evento
+        type: string
+        required: true
+      - name: lema
+        label: Lema
+        type: string
+      - name: edicionVigente
+        label: Edición vigente
+        type: number
+        readonly: true
+      - name: correo
+        label: Correo
+        type: string
+      - name: whatsapp
+        label: WhatsApp
+        type: string
+      - name: instagram
+        label: Instagram (enlace)
+        type: string
+      - name: youtube
+        label: Canal de YouTube (enlace)
+        type: string
+  - name: ediciones
+    label: Ediciones
+    type: collection
+    path: src/content/ediciones
+    format: json
+    filename: "{primary}.json"
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: fechaCri
+        label: Fecha contrarreloj
+        type: date
+        required: true
+      - name: fechaMaraton
+        label: Fecha maratón
+        type: date
+        required: true
+      - name: estadoInscripcion
+        label: Estado de inscripciones
+        type: select
+        required: true
+        options:
+          values:
+            - proximamente
+            - abierta
+            - cerrada
+      - name: cierreInscripcion
+        label: Cierre de inscripciones
+        type: date
+      - name: urlInscripcion
+        label: Enlace de inscripción
+        type: string
+      - name: resumen
+        label: Texto de presentación
+        type: text
+        required: true
+      - name: kit
+        label: Qué incluye el kit
+        type: string
+        list: true
+      - name: precios
+        label: Precios
+        type: object
+        list: true
+        fields:
+          - name: paquete
+            label: Modalidad
+            type: string
+            required: true
+          - name: precioUsd
+            label: Precio en USD
+            type: number
+            required: true
+      - name: reglamento
+        label: Reglamento (PDF)
+        type: file
+        options:
+          media: documentos
+  - name: patrocinadores
+    label: Patrocinadores
+    type: collection
+    path: src/content/patrocinadores
+    format: json
+    filename: "{primary}.json"
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: patrocinantes
+        label: Patrocinantes
+        type: object
+        list: true
+        fields:
+          - name: nombre
+            label: Nombre
+            type: string
+            required: true
+          - name: logo
+            label: Logo
+            type: image
+            required: true
+            options:
+              media: fotos
+          - name: url
+            label: Enlace
+            type: string
+      - name: colaboradores
+        label: Colaboradores
+        type: object
+        list: true
+        fields:
+          - name: nombre
+            label: Nombre
+            type: string
+            required: true
+          - name: logo
+            label: Logo
+            type: image
+            required: true
+            options:
+              media: fotos
+          - name: url
+            label: Enlace
+            type: string
+      - name: socios
+        label: Socios
+        type: object
+        list: true
+        fields:
+          - name: nombre
+            label: Nombre
+            type: string
+            required: true
+          - name: logo
+            label: Logo
+            type: image
+            required: true
+            options:
+              media: fotos
+          - name: url
+            label: Enlace
+            type: string
+  - name: galerias
+    label: Galería
+    type: collection
+    path: src/content/galerias
+    format: json
+    filename: "{primary}.json"
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: albumCompleto
+        label: Álbum completo (enlace)
+        type: string
+      - name: fotos
+        label: Fotos
+        type: object
+        list: true
+        fields:
+          - name: imagen
+            label: Imagen
+            type: image
+            required: true
+            options:
+              media: fotos
+          - name: descripcion
+            label: Descripción
+            type: string
+            required: true
+      - name: videos
+        label: Videos
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: youtube
+            label: Enlace de YouTube
+            type: string
+            required: true

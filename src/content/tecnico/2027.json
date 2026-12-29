@@ -1,0 +1,9 @@
+{
+  "modalidades": [
+    { "id": "xcm-90k", "nombre": "XCM 90K" },
+    { "id": "xcm-70k", "nombre": "XCM 70K" },
+    { "id": "reto-35k", "nombre": "Reto 35K" }
+  ],
+  "rutas": [],
+  "resultados": {}
+}
