@@ -4,6 +4,10 @@
       "nombre": "Jelcel",
       "logo": "/src/assets/media/jelcel.jpg",
       "url": "https://cronometrajeinstantaneo.com/"
+    },
+    {
+      "nombre": "Total Gym",
+      "logo": "/src/assets/media/totalgym.jpg"
     }
   ],
   "colaboradores": [
