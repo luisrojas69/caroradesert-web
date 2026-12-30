@@ -4,6 +4,10 @@
     {
       "imagen": "/src/assets/media/propuesta medalla.png",
       "descripcion": "Medalla"
+    },
+    {
+      "imagen": "/src/assets/media/1.png",
+      "descripcion": "yo"
     }
   ]
 }
