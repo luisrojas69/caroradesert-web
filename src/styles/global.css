@@ -1,21 +1,38 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-suelo: #1c120c;
+  --color-suelo: #160e09;
+  --color-tierra: #24170f;
   --color-arcilla: #b8431f;
+  --color-ocre: #e0952f;
   --color-arena: #e7d3b0;
-  --color-cardon: #5f7350;
   --color-sal: #fbf6ec;
   --font-titulo: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
   --font-texto: 'Barlow', system-ui, sans-serif;
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
   body { @apply bg-suelo font-texto text-sal antialiased; }
-  h1, h2, h3 { @apply font-titulo font-black leading-none; }
-  :focus-visible { outline: 3px solid var(--color-arena); outline-offset: 3px; }
+  h1, h2, h3 { @apply font-titulo font-black uppercase leading-[0.9]; }
+  :focus-visible { outline: 3px solid var(--color-ocre); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
   }
+}
+
+@layer components {
+  .seccion { @apply mx-auto max-w-6xl px-5 py-16 md:py-24; }
+  .titulo { @apply text-5xl md:text-7xl; }
+  .titulo::after { content: ''; @apply mt-4 block h-1.5 w-20 -skew-x-30 bg-arcilla; }
+  .tarjeta {
+    @apply border border-arena/15 bg-tierra p-6 shadow-xl shadow-black/30 transition duration-200;
+  }
+  .tarjeta:hover { @apply -translate-y-1 border-ocre/60; }
+  .boton {
+    @apply inline-block bg-arcilla px-8 py-4 font-semibold uppercase text-sal transition hover:bg-ocre hover:text-suelo;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  }
+  .franja { @apply h-3; background: repeating-linear-gradient(120deg, var(--color-arcilla) 0 28px, var(--color-ocre) 28px 40px, var(--color-suelo) 40px 52px); }
 }

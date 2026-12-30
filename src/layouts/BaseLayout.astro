@@ -11,6 +11,10 @@ interface Props {
 
 const { titulo, descripcion } = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site);
+const menu = [
+  ['etapas', 'Etapas'], ['rutas', 'Rutas'], ['inscripcion', 'Inscripción'], ['kit', 'Kit'],
+  ['reglamento', 'Reglamento'], ['galeria', 'Galería'], ['patrocinadores', 'Patrocinadores'], ['contacto', 'Contacto'],
+];
 ---
 
 <!doctype html>
@@ -25,16 +29,21 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={descripcion} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonica} />
-    <meta name="theme-color" content="#1c120c" />
+    <meta name="theme-color" content="#160e09" />
   </head>
   <body>
     <a href="#contenido" class="sr-only focus:not-sr-only focus:block focus:p-3">Saltar al contenido</a>
-    <header class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
-      <a href="/" class="font-titulo text-2xl font-black">Carora Desert</a>
-      <span class="text-sm text-arena">MTB Carora</span>
+    <header class="sticky top-0 z-20 border-b border-arena/15 bg-suelo/95 backdrop-blur">
+      <div class="mx-auto max-w-6xl px-5 py-3 lg:flex lg:items-center lg:justify-between">
+        <a href="/" class="font-titulo text-2xl font-black uppercase">Carora <span class="text-ocre">Desert</span></a>
+        <nav aria-label="Secciones" class="flex gap-5 overflow-x-auto pt-2 text-sm whitespace-nowrap text-arena lg:pt-0">
+          {menu.map(([id, texto]) => <a href={`/#${id}`} class="py-1 hover:text-ocre">{texto}</a>)}
+        </nav>
+      </div>
     </header>
     <main id="contenido"><slot /></main>
-    <footer class="mx-auto max-w-5xl px-5 py-10 text-sm text-arena">
+    <div class="franja"></div>
+    <footer class="mx-auto max-w-6xl px-5 py-10 text-sm text-arena">
       Organiza MTB Carora. Carora, estado Lara, Venezuela.
     </footer>
   </body>
