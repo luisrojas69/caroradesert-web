@@ -9,5 +9,11 @@
       "imagen": "/src/assets/media/1.png",
       "descripcion": "yo"
     }
+  ],
+  "videos": [
+    {
+      "titulo": "Prueba",
+      "youtube": "https://youtu.be/rywddKxqUVo?si=91pAHXGAp1FU4LKC"
+    }
   ]
 }
