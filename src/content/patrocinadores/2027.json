@@ -5,5 +5,12 @@
       "logo": "/src/assets/media/jelcel.jpg",
       "url": "https://cronometrajeinstantaneo.com/"
     }
+  ],
+  "colaboradores": [
+    {
+      "nombre": "Carora en Bici",
+      "logo": "/src/assets/media/logo1.jpg",
+      "url": "https://resultados.caroraenbici.workers.dev/"
+    }
   ]
 }
