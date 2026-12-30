@@ -1,0 +1,161 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('ediciones')).map((e) => ({ params: { edicion: e.id }, props: { titulo: e.data.titulo } }));
+}
+
+const { edicion } = Astro.params;
+const tecnico = await getEntry('tecnico', edicion!);
+if (!tecnico) throw new Error(`Falta src/content/tecnico/${edicion}.json`);
+const archivo = await getEntry('resultados', edicion!);
+
+const config = {
+  oficial: archivo?.data.estado === 'oficial' ? archivo.data : null,
+  vivo: tecnico.data.resultados.vivo ?? null,
+  modalidades: tecnico.data.modalidades,
+};
+const enlace = tecnico.data.resultados.urlOficial ?? 'https://smart-timingvzla.com/';
+---
+
+<BaseLayout titulo={`Resultados | ${Astro.props.titulo}`} descripcion={`Resultados de ${Astro.props.titulo}: contrarreloj, maratón y general.`}>
+  <section class="seccion">
+    <h1 class="titulo">Resultados {edicion}</h1>
+    <p id="estado" class="mt-6 text-arena" role="status">Los resultados todavía no están disponibles aquí.</p>
+    <a href={enlace} class="mt-2 inline-block text-ocre underline">Ver en Smart Timing</a>
+
+    <div id="panel" hidden>
+      <div class="mt-8 grid grid-cols-3 gap-1">
+        {[['cri', 'CRI'], ['maraton', 'Maratón'], ['general', 'General']].map(([id, texto]) => (
+          <button type="button" data-tab={id} class="border border-arena/25 py-3 font-semibold uppercase aria-pressed:bg-arcilla">{texto}</button>
+        ))}
+      </div>
+      <div class="mt-4 grid gap-3 sm:grid-cols-3">
+        <select id="modalidad" aria-label="Modalidad" class="border border-arena/25 bg-tierra p-3"></select>
+        <select id="categoria" aria-label="Categoría" class="border border-arena/25 bg-tierra p-3"></select>
+        <input id="buscar" type="search" placeholder="Nombre o dorsal" aria-label="Buscar" class="border border-arena/25 bg-tierra p-3" />
+      </div>
+      <table class="mt-4 w-full text-left text-sm">
+        <thead class="text-arena uppercase"><tr><th class="py-2">Pos.</th><th>Nº</th><th>Atleta</th><th class="text-right">Tiempo</th></tr></thead>
+        <tbody id="filas"></tbody>
+      </table>
+    </div>
+  </section>
+  <script type="application/json" id="config" set:html={JSON.stringify(config).replace(/</g, '\\u003c')} />
+</BaseLayout>
+
+<script>
+  import { adaptar } from '../../lib/resultados/adaptador-ci';
+  import { clave } from '../../lib/resultados/comun';
+  import { calcularGeneral } from '../../lib/resultados/general';
+  import type { Prueba } from '../../lib/resultados/esquema';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const config = JSON.parse($('config').textContent!);
+  const modalidad = $<HTMLSelectElement>('modalidad');
+  const categoria = $<HTMLSelectElement>('categoria');
+  const buscar = $<HTMLInputElement>('buscar');
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
+
+  let tab: 'cri' | 'maraton' | 'general' = 'cri';
+  let datos: { cri: any[]; maraton: any[]; general: any[] } = { cri: [], maraton: [], general: [] };
+
+  const tiempo = (ms: number) => {
+    const c = Math.floor(ms / 10);
+    const p = (n: number) => String(n).padStart(2, '0');
+    return `${p(Math.floor(c / 360000))}:${p(Math.floor(c / 6000) % 60)}:${p(Math.floor(c / 100) % 60)}.${p(c % 100)}`;
+  };
+
+  function opciones(select: HTMLSelectElement, lista: [string, string][]) {
+    const previa = select.value;
+    select.replaceChildren(...lista.map(([v, t]) => new Option(t, v)));
+    if (lista.some(([v]) => v === previa)) select.value = previa;
+  }
+
+  function pintar() {
+    tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
+    const pruebas = datos[tab];
+    opciones(modalidad, pruebas.map((p) => [
+      p.modalidadId,
+      p.modalidadId === 'cri' ? 'Todas' : (config.modalidades.find((m: any) => m.id === p.modalidadId)?.nombre ?? p.modalidadId),
+    ]));
+    const filas: any[] = pruebas.find((p) => p.modalidadId === modalidad.value)?.resultados ?? [];
+    opciones(categoria, [['', 'Todas las categorías'], ...[...new Set<string>(filas.map((f) => f.categoria))].sort().map((c): [string, string] => [c, c])]);
+
+    const q = clave(buscar.value);
+    const visibles = filas.filter((f) =>
+      (!categoria.value || f.categoria === categoria.value) && (!q || clave(f.nombre).includes(q) || String(f.dorsal) === q));
+
+    // textContent evita inyectar HTML con datos de terceros.
+    $('filas').replaceChildren(...visibles.map((f) => {
+      const tr = document.createElement('tr');
+      tr.className = 'border-t border-arena/15 align-top';
+      const celda = (texto: string, clase = '') => {
+        const td = document.createElement('td');
+        td.className = `py-3 pr-2 ${clase}`;
+        td.textContent = texto;
+        tr.append(td);
+        return td;
+      };
+      celda(String((categoria.value ? f.posCategoria : f.posGeneral) ?? '—'), 'font-titulo text-xl');
+      celda(String(f.dorsal ?? ''));
+      const atleta = celda(f.nombre, 'font-semibold');
+      const detalle = document.createElement('span');
+      detalle.className = 'block font-normal text-arena';
+      detalle.textContent = [f.categoria, f.equipo].filter(Boolean).join(' · ');
+      atleta.append(detalle);
+      const estado = f.estado === 'EN_CARRERA' ? 'En carrera' : f.estado;
+      celda(f.totalMs != null && (tab === 'general' || f.estado === 'FIN') ? tiempo(f.totalMs) : estado, 'text-right tabular-nums');
+      return tr;
+    }));
+  }
+
+  function mostrar(nuevos: typeof datos, mensaje: string) {
+    datos = nuevos;
+    $('panel').hidden = false;
+    $('estado').textContent = mensaje;
+    pintar();
+  }
+
+  tabs.forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab as typeof tab; pintar(); }));
+  [modalidad, categoria].forEach((s) => s.addEventListener('change', pintar));
+  buscar.addEventListener('input', pintar);
+
+  const ultimo: Record<'cri' | 'maraton', Prueba[]> = { cri: [], maraton: [] };
+
+  async function actualizar() {
+    const ahora = Date.now();
+    if (ahora > Date.parse(config.vivo.hasta)) return;
+    if (ahora >= Date.parse(config.vivo.desde) && !document.hidden) {
+      let fallo = false;
+      await Promise.all((['cri', 'maraton'] as const).map(async (etapa) => {
+        const url = config.vivo[etapa];
+        if (!url) return;
+        try {
+          const r = await fetch(url, { credentials: 'omit', cache: 'no-cache', signal: AbortSignal.timeout(8000) });
+          if (!r.ok) throw new Error(String(r.status));
+          ultimo[etapa] = adaptar(await r.json(), etapa, config.modalidades);
+        } catch {
+          fallo = true; // se conserva el último dato válido
+        }
+      }));
+      if (ultimo.cri.length || ultimo.maraton.length) {
+        const hora = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+        mostrar(
+          { ...ultimo, general: calcularGeneral(ultimo.cri, ultimo.maraton).filter((g) => g.resultados.length) },
+          fallo ? 'Sin conexión con el cronometraje. Mostrando los últimos datos recibidos.' : `En vivo, no oficial. Actualizado a las ${hora}.`,
+        );
+      } else if (fallo) {
+        $('estado').textContent = 'No pudimos cargar los resultados en vivo. Consúltalos en Smart Timing.';
+      }
+    }
+    setTimeout(actualizar, 60_000);
+  }
+
+  if (config.oficial) {
+    mostrar({ ...config.oficial.etapas, general: config.oficial.general }, 'Resultados oficiales.');
+  } else if (config.vivo) {
+    actualizar();
+  }
+</script>

@@ -1,0 +1,5 @@
+---
+import { getEntry } from 'astro:content';
+const sitio = await getEntry('sitio', 'general');
+return Astro.redirect(`/${sitio!.data.edicionVigente}/resultados`);
+---

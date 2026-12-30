@@ -1,9 +1,17 @@
 {
   "modalidades": [
-    { "id": "xcm-90k", "nombre": "XCM 90K" },
-    { "id": "xcm-70k", "nombre": "XCM 70K" },
-    { "id": "reto-35k", "nombre": "Reto 35K" }
+    { "id": "xcm-90k", "nombre": "XCM 90K", "categorias": ["SUB 23", "ELITE", "MASTER A", "MASTER B1", "MASTER B2", "MASTER C", "MASTER D", "ELITE FEM", "MASTER FEM"] },
+    { "id": "xcm-70k", "nombre": "XCM 70K", "categorias": ["EBIKE", "Open Sport", "Sport A", "Sport B", "Sport C", "Frontinos +100Kg", "Femenino Open"] },
+    { "id": "reto-35k", "nombre": "Reto 35K", "categorias": ["Reto 35K"] }
   ],
   "rutas": [],
-  "resultados": {}
+  "resultados": {
+    "urlOficial": "https://smart-timingvzla.com/",
+    "vivo": {
+      "desde": "2026-02-06T06:00:00-04:00",
+      "hasta": "2027-02-07T23:59:00-04:00",
+      "cri": "https://cronometrajeinstantaneo.com/resultados/datos/carora-desert-5ta-edicion-2026.json",
+      "maraton": "https://cronometrajeinstantaneo.com/resultados/datos/carora-desert-5ta-edicion-2026.json"
+    }
+  }
 }

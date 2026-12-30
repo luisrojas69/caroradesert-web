@@ -47,7 +47,7 @@ const ediciones = defineCollection({
 const tecnico = defineCollection({
   loader: json('tecnico'),
   schema: z.object({
-    modalidades: z.array(z.object({ id: texto, nombre: texto })),
+    modalidades: z.array(z.object({ id: texto, nombre: texto, categorias: z.array(texto).default([]) })),
     rutas: z.array(
       z.object({
         id: texto,
