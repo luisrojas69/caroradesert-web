@@ -1,1 +1,9 @@
-{ "patrocinantes": [], "colaboradores": [], "socios": [] }
+{
+  "patrocinantes": [
+    {
+      "nombre": "Jelcel",
+      "logo": "/src/assets/media/jelcel.jpg",
+      "url": "https://cronometrajeinstantaneo.com/"
+    }
+  ]
+}
