@@ -1,1 +1,8 @@
-{ "fotos": [], "videos": [] }
+{
+  "fotos": [
+    {
+      "imagen": "/src/assets/media/propuesta medalla.png",
+      "descripcion": "Medalla"
+    }
+  ]
+}
